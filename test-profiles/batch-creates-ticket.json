@@ -1,0 +1,7 @@
+{
+ "specs": {
+  "Batch|tesSUCCESS|ALLORNOTHING|OfferCreate+TicketCreate|applied|own": 1,
+  "Batch|tesSUCCESS|ALLORNOTHING|Payment+Payment|nothing|own": 1,
+  "OfferCreate|tesSUCCESS|plain": 1
+ }
+}

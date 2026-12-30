@@ -1,0 +1,35 @@
+name: compare
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: mvn -B -q package
+      - name: Machine
+        run: lscpu | grep -E 'Architecture|Model name|^CPU\(s\)'
+      - name: A batch that creates a ticket
+        run: |
+          sh node/start.sh
+          java -jar target/xrpl-real-traffic.jar --profile test-profiles/batch-creates-ticket.json --count 300 --per-ledger 100 --accounts 60
+      - name: Payments only against the real mix, five times
+        run: |
+          for seed in 1 2 3 4 5; do
+            for mix in payments real; do
+              sh node/start.sh
+              echo "== $mix $seed"
+              java -jar target/xrpl-real-traffic.jar --mix $mix --count 10000 --per-ledger 1000 --accounts 1000 --seed $seed --container xrpl-real-traffic
+            done
+          done
