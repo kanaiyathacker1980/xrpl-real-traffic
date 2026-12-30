@@ -2,6 +2,8 @@
 
 Sends a private xrpld node the same mix of transactions XRPL mainnet had, and compares it with payments only.
 
+![Real XRPL traffic is harder work than payments: 1.6 times the processor work per transaction and 2.2 times as long to close a ledger, on one private node](results.png)
+
 ## Run it
 Needs Docker, Java 21, Maven and Python 3.
 
