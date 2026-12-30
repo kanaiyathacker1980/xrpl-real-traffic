@@ -28,21 +28,20 @@ The tool refuses any node whose network_id is 1024 or lower, or missing. It exit
 
 The mix moves during the day and between samples: an earlier sample the same day had about 30% batches and 16% payments.
 
-## First results
-10,000 transactions, 1,000 a ledger, average of three runs each. The three runs of each kind were within 1% on CPU.
+## Results
+10,000 transactions, 1,000 a ledger, average of five runs each on a GitHub x86 machine (AMD EPYC 9V74), 30 December 2026: [the run](https://github.com/kanaiyathacker1980/xrpl-real-traffic/actions/runs/52790441626).
 
 | Per transaction | Payments only | Real mix | Real / payments |
 |---|---|---|---|
-| Node CPU | 0.64 ms | 0.97 ms | 1.5 |
-| Ledger close | 0.155 ms | 0.346 ms | 2.2 |
+| Node CPU | 0.647 ms | 1.031 ms | 1.6 |
+| Ledger close | 0.182 ms | 0.405 ms | 2.2 |
 
 All 10,000 ended as planned in every run. In the real mix 1,993 of 2,114 batches succeeded without applying any inner transaction, as most do on mainnet.
 
 ## What these numbers are not
 - One standalone node: no consensus, no peers, no hubs. It says nothing about network throughput.
-- The xrpld image is x86 running emulated on an ARM Mac. Do not use the milliseconds; the ratios also need checking on real x86.
 - The ledger is tiny (about 1,000 accounts, two tokens), so books, paths and reads are far cheaper than on mainnet.
-- The seed changes only the order, so the three runs have the same composition.
+- The seed changes only the order, so the runs have the same composition.
 - 98.9% of the profile is built. The rest (mostly EscrowFinish and some failing results) is listed by each run.
 - Failing batches, failing cross-currency payments and order book depth are stand-ins with the same shape and result, not copies of mainnet.
 
