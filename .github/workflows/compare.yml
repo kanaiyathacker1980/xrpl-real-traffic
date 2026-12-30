@@ -2,7 +2,7 @@ name: compare
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', '**.png']
   workflow_dispatch:
 permissions:
   contents: read
